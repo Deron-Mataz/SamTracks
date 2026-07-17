@@ -1,0 +1,87 @@
+@model SamTracks.Models.ContactDetails
+@{
+    ViewData["Title"] = "Contact Us";
+    var whatsAppUrl = "https://wa.me/27765203283";
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title animate-fade-up">Contact Us</h1>
+        <p class="page-sub animate-fade-up" style="animation-delay:.1s">We're just a message away.</p>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row justify-content-center g-4">
+
+            @if (!string.IsNullOrEmpty(Model?.Email))
+            {
+                <div class="col-sm-6 col-lg-3 animate-fade-up">
+                    <a href="mailto:@Model.Email" class="contact-card">
+                        <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <div class="contact-label">Email Us</div>
+                        <div class="contact-value">@Model.Email</div>
+                    </a>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model?.WhatsApp))
+            {
+                <div class="col-sm-6 col-lg-3 animate-fade-up" style="animation-delay:.1s">
+                    <a href="https://wa.me/@Model.WhatsApp.Replace("+","").Replace(" ","")" target="_blank" class="contact-card contact-card--whatsapp">
+                        <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
+                        <div class="contact-label">WhatsApp</div>
+                        <div class="contact-value">@Model.WhatsApp</div>
+                    </a>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model?.Phone))
+            {
+                <div class="col-sm-6 col-lg-3 animate-fade-up" style="animation-delay:.2s">
+                    <a href="tel:@Model.Phone" class="contact-card">
+                        <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <div class="contact-label">Call Us</div>
+                        <div class="contact-value">@Model.Phone</div>
+                    </a>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model?.OperatingHours))
+            {
+                <div class="col-sm-6 col-lg-3 animate-fade-up" style="animation-delay:.3s">
+                    <div class="contact-card contact-card--hours">
+                        <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+                        <div class="contact-label">Operating Hours</div>
+                        <div class="contact-value">@Model.OperatingHours</div>
+                    </div>
+                </div>
+            }
+
+            @if (Model == null || (string.IsNullOrEmpty(Model.Email) && string.IsNullOrEmpty(Model.WhatsApp) && string.IsNullOrEmpty(Model.Phone)))
+            {
+                <div class="col-sm-6 col-lg-3 animate-fade-up">
+                    <a href="@whatsAppUrl" target="_blank" class="contact-card contact-card--whatsapp">
+                        <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
+                        <div class="contact-label">WhatsApp</div>
+                        <div class="contact-value">Chat with us</div>
+                    </a>
+                </div>
+            }
+        </div>
+
+        <!-- WhatsApp CTA -->
+        <!--
+        <div class="text-center mt-5 animate-fade-up">
+            <div class="cta-box">
+                <h4>Prefer to chat?</h4>
+                <p class="text-muted">Fastest response on WhatsApp — we typically reply within minutes.</p>
+                <a href="@whatsAppUrl" target="_blank" class="btn btn-whatsapp btn-lg">
+                    <i class="bi bi-whatsapp me-2"></i>Open WhatsApp Chat
+                </a>
+            </div>
+        </div>
+        -->
+    </div>
+</section>

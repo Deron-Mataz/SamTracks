@@ -1,0 +1,54 @@
+@model SamTracks.Models.HeroFormModel
+@{
+    ViewData["Title"] = "Hero Section";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-card">
+    <form method="post" asp-action="Hero" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="ExistingImageUrl" value="@Model.ExistingImageUrl" />
+
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label class="form-label fw-semibold">Headline</label>
+                <input type="text" name="Headline" value="@Model.Headline" class="form-control"
+                       placeholder="Track Smarter. Stay Safer." />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">CTA Button Text</label>
+                <input type="text" name="CtaText" value="@Model.CtaText" class="form-control"
+                       placeholder="Chat on WhatsApp" />
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Sub-headline</label>
+                <textarea name="SubHeadline" class="form-control" rows="2"
+                          placeholder="Real-time phone tracking solutions…">@Model.SubHeadline</textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Tracking Tagline (Services section)</label>
+                <input type="text" name="TrackingTagline" value="@Model.TrackingTagline" class="form-control"
+                       placeholder="Advanced tracking technology keeping your loved ones safe." />
+            </div>
+            @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
+            {
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Current Hero Image</label><br />
+                    <img src="@Model.ExistingImageUrl" style="max-height:150px;border-radius:8px" class="img-thumbnail" />
+                </div>
+            }
+            <div class="col-12">
+                <label class="form-label fw-semibold">@(string.IsNullOrEmpty(Model.ExistingImageUrl) ? "Upload Hero Image" : "Replace Hero Image")</label>
+                <input type="file" name="NewImage" class="form-control" accept="image/*" />
+                <div class="form-text">Recommended: 1920×1080px or wider. JPG or PNG.</div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-custom">
+                <i class="bi bi-save me-2"></i>Save Hero Content
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin | SamTracks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <i class="bi bi-broadcast-pin"></i>
+                Sam<span>Tracks</span>
+                <small>Admin</small>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/Admin/Dashboard" class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+                <a href="/Admin/Products" class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString()?.Contains("Product") == true ? "active" : "")">
+                    <i class="bi bi-phone"></i> Products
+                </a>
+                <a href="/Admin/Reviews" class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString()?.Contains("Review") == true ? "active" : "")">
+                    <i class="bi bi-star"></i> Reviews
+                </a>
+                <a href="/Admin/Team" class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString()?.Contains("Team") == true ? "active" : "")">
+                    <i class="bi bi-people"></i> Team
+                </a>
+                <a href="/Admin/Contact" class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Contact" ? "active" : "")">
+                    <i class="bi bi-envelope"></i> Contact
+                </a>
+                <a href="/Admin/Hero" class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Hero" ? "active" : "")">
+                    <i class="bi bi-image"></i> Hero
+                </a>
+                <a href="/Admin/TrackingPrice" class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "TrackingPrice" ? "active" : "")">
+                    <i class="bi bi-currency-dollar"></i> Pricing
+                </a>
+                <hr class="sidebar-divider" />
+                <a href="/Admin/Logout" class="sidebar-link text-danger">
+                    <i class="bi bi-box-arrow-left"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <h5 class="mb-0">@ViewData["Title"]</h5>
+                <span class="admin-user"><i class="bi bi-person-circle me-1"></i>@User.Identity?.Name</span>
+            </header>
+
+            <div class="admin-content">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,17 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.user
+.vs/
+*.suo
+
+## Firebase - NEVER commit real service account key
+firebase/serviceAccountKey.json
+
+## Environment-specific config
+appsettings.Development.json
+appsettings.json
+
+## OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,98 @@
+@model SamTracks.Models.ProductFormModel
+@{
+    var isEdit = !string.IsNullOrEmpty(Model.Id);
+    ViewData["Title"] = isEdit ? "Edit Product" : "Add Product";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-card">
+    <form method="post"
+          action="@(isEdit ? $"/Admin/Products/Edit/{Model.Id}" : "/Admin/Products/Create")"
+          enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Device Name *</label>
+                <input type="text" name="Name" value="@Model.Name" class="form-control" placeholder="e.g. iPhone 13 Pro" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Condition *</label>
+                <select name="Condition" class="form-select" required>
+                    @foreach (var c in new[] { "New", "Like New", "Good", "Fair" })
+                    {
+                        <option value="@c" @@(Model.Condition == c ? "selected" : "")>@c</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Battery % *</label>
+                <input type="number" name="BatteryPercent" value="@Model.BatteryPercent" class="form-control" min="1" max="100" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Price (R) *</label>
+                <input type="number" name="Price" value="@Model.Price" class="form-control" step="0.01" min="0" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Storage</label>
+                <input type="text" name="Storage" value="@Model.Storage" class="form-control" placeholder="e.g. 128GB" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Colour</label>
+                <input type="text" name="Color" value="@Model.Color" class="form-control" placeholder="e.g. Midnight" />
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <div class="form-check mb-2">
+                    <input type="checkbox" name="IsAvailable" value="true" class="form-check-input" id="isAvail"
+                           @(Model.IsAvailable ? "checked" : "") />
+                    <label for="isAvail" class="form-check-label fw-semibold">Available for sale</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea name="Description" class="form-control" rows="3" placeholder="Device description, included accessories, any notes…">@Model.Description</textarea>
+            </div>
+
+            <!-- Existing images -->
+            @if (Model.ExistingImageUrls.Any())
+            {
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Current Images</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var url in Model.ExistingImageUrls)
+                        {
+                            <div class="existing-img-wrap">
+                                <img src="@url" class="existing-img" />
+                                <input type="hidden" name="ExistingImageUrls" value="@url" />
+                                <form method="post" action="/Admin/Products/DeleteImage" class="d-inline del-img-form">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@Model.Id" />
+                                    <input type="hidden" name="imageUrl" value="@url" />
+                                    <button type="submit" class="btn btn-danger btn-sm img-del-btn"
+                                            onclick="return confirm('Remove this image?')">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- New images -->
+            <div class="col-12">
+                <label class="form-label fw-semibold">@(isEdit ? "Add More Images" : "Upload Images")</label>
+                <input type="file" name="NewImages" class="form-control" accept="image/*" multiple />
+                <div class="form-text">Upload multiple images. First image shown as main photo.</div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-custom">
+                <i class="bi bi-save me-2"></i>@(isEdit ? "Save Changes" : "Create Product")
+            </button>
+            <a href="/Admin/Products" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

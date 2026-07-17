@@ -1,0 +1,43 @@
+@model SamTracks.Models.TrackingPrice
+@{
+    ViewData["Title"] = "Tracking Price";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-card">
+    <form method="post" asp-action="TrackingPrice">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label fw-semibold">Currency Symbol</label>
+                <input type="text" name="currency" value="@Model.Currency" class="form-control" maxlength="5" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Track & Recovery Price</label>
+                <input type="number" name="monthlyPrice" value="@Model.MonthlyPrice" class="form-control" step="0.01" min="0" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Tracking Price</label>
+                <input type="number" name="annualPrice" value="@Model.AnnualPrice" class="form-control" step="0.01" min="0" />
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Features (one per line)</label>
+                <textarea name="featuresRaw" class="form-control" rows="5"
+                          placeholder="Real-time GPS tracking&#10;Location history 30 days&#10;Geo-fence alerts&#10;24/7 support">@string.Join("\n", Model.Features ?? new List<string>())</textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Annual Plan Note</label>
+                <input type="text" name="note" value="@Model.Note" class="form-control"
+                       placeholder="e.g. Equivalent to 10 months — save 2 months!" />
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-custom">
+                <i class="bi bi-save me-2"></i>Save Pricing
+            </button>
+        </div>
+    </form>
+</div>

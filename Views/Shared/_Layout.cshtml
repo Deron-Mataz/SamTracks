@@ -1,0 +1,114 @@
+@{
+    
+    var whatsAppUrl = "https://wa.me/27765203283"; 
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SamTracks - Professional Phone Tracking & Premium Second-Hand iPhones" />
+    <title>@ViewData["Title"] - SamTracks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/blur-extra.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-icon"><i class="bi bi-broadcast-pin"></i></span>
+                Sam<span class="brand-accent">Tracks</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                           asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Store" ? "active" : "")"
+                           asp-controller="Store" asp-action="Index">
+                            <i class="bi bi-phone me-1"></i>Store
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reviews" ? "active" : "")"
+                           asp-controller="Reviews" asp-action="Index">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "About" ? "active" : "")"
+                           asp-controller="About" asp-action="Index">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Contact" ? "active" : "")"
+                           asp-controller="Contact" asp-action="Index">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-whatsapp btn-sm px-3" href="@whatsAppUrl" target="_blank">
+                            <i class="bi bi-whatsapp me-1"></i>Chat
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="footer-custom mt-auto">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand mb-3">
+                        <span class="brand-icon"><i class="bi bi-broadcast-pin"></i></span>
+                        Sam<span class="brand-accent">Tracks</span>
+                    </div>
+                    <p class="footer-desc">Professional phone tracking solutions and premium second-hand iPhones. Quality you can trust.</p>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="footer-heading">Navigate</h6>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a asp-controller="Store" asp-action="Index">Store</a></li>
+                        <li><a asp-controller="Reviews" asp-action="Index">Reviews</a></li>
+                        <li><a asp-controller="About" asp-action="Index">About</a></li>
+                        <li><a asp-controller="Contact" asp-action="Index">Contact</a></li>
+                    </ul>
+                </div>
+               
+                <div class="col-lg-3">
+                    <h6 class="footer-heading">Connect</h6>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/jabzin.za" class="social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+                       <!-- <a href="#" class="social-link" title="Instagram"><i class="bi bi-instagram"></i></a> -->
+                        <a href="@whatsAppUrl" class="social-link" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider mt-4 mb-3" />
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <p class="footer-copy mb-0">&copy; @DateTime.Now.Year SamTracks. All rights reserved.</p>
+                <p class="footer-copy mb-0">
+                    <a asp-controller="Home" asp-action="PrivacyPolicy" class="footer-policy-link">Privacy Policy</a>
+                </p>
+                <p class="footer-copy mb-0">Built with precision &amp; care <a href="https://matazdev-ayefgzaaekafeccm.southafricanorth-01.azurewebsites.net/">@@MATAZ.DEV</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

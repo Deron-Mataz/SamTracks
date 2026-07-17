@@ -1,0 +1,79 @@
+@model List<SamTracks.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="text-muted mb-0">@Model.Count product(s) total</p>
+    <a href="/Admin/Products/Create" class="btn btn-primary-custom btn-sm">
+        <i class="bi bi-plus-lg me-1"></i>Add Product
+    </a>
+</div>
+
+<div class="admin-card p-0">
+    <div class="table-responsive">
+        <table class="table admin-table mb-0">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Condition</th>
+                    <th>Battery</th>
+                    <th>Price</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (p.ImageUrls.Any())
+                            {
+                                <img src="@p.ImageUrls[0]" class="admin-thumb" alt="@p.Name" />
+                            }
+                            else
+                            {
+                                <div class="admin-thumb-placeholder"><i class="bi bi-phone"></i></div>
+                            }
+                        </td>
+                        <td><strong>@p.Name</strong><br /><small class="text-muted">@p.Storage @p.Color</small></td>
+                        <td><span class="condition-badge condition-@p.Condition.ToLower().Replace(" ", "-")">@p.Condition</span></td>
+                        <td>@p.BatteryPercent%</td>
+                        <td>R @p.Price.ToString("N0")</td>
+                        <td>
+                            @if (p.IsAvailable)
+                            {
+                                <span class="badge bg-success">Yes</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">No</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="/Admin/Products/Edit/@p.Id" class="btn btn-sm btn-outline-primary me-1">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form method="post" action="/Admin/Products/Delete/@p.Id" class="d-inline"
+                                  onsubmit="return confirm('Delete @p.Name?')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No products yet. <a href="/Admin/Products/Create">Add one</a>.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

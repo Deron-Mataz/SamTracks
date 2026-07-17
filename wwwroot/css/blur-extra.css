@@ -1,0 +1,8 @@
+
+/* ── Modal backdrop blur ──────────────────────────────────────── */
+body.modal-open-blur .hero-section,
+body.modal-open-blur main > *:not(.modal):not(.modal-backdrop) {
+  filter: blur(3px);
+  transition: filter .25s ease;
+}
+.modal-backdrop { backdrop-filter: blur(6px); background: rgba(0,0,0,.45) !important; }

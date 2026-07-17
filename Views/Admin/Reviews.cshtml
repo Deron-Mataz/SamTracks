@@ -1,0 +1,70 @@
+@model List<SamTracks.Models.Review>
+@{
+    ViewData["Title"] = "Reviews";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-card p-0">
+    <div class="table-responsive">
+        <table class="table admin-table mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Rating</th>
+                    <th>Review</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr class="@(!r.IsApproved ? "table-warning" : "")">
+                        <td><strong>@r.Name</strong></td>
+                        <td>
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <i class="bi @(i <= r.Rating ? "bi-star-fill text-warning" : "bi-star text-muted")"></i>
+                            }
+                        </td>
+                        <td><span class="review-preview">@r.Text</span></td>
+                        <td class="small text-muted">@r.CreatedAt.ToDateTime().ToString("dd MMM yyyy")</td>
+                        <td>
+                            @if (r.IsApproved)
+                            {
+                                <span class="badge bg-success">Approved</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!r.IsApproved)
+                            {
+                                <form method="post" action="/Admin/Reviews/Approve/@r.Id" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-success me-1" title="Approve">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                </form>
+                            }
+                            <form method="post" action="/Admin/Reviews/Delete/@r.Id" class="d-inline"
+                                  onsubmit="return confirm('Delete this review?')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-4">No reviews yet.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,276 @@
+@{
+    ViewData["Title"] = "Home";
+    var hero = ViewBag.Hero as SamTracks.Models.HeroContent;
+    var price = ViewBag.TrackingPrice as SamTracks.Models.TrackingPrice;
+    var whatsAppUrl = "https://wa.me/27765203283";
+}
+
+<!-- ── Hero ─────────────────────────────────────────── -->
+<section class="hero-section">
+    <div class="hero-bg-overlay"></div>
+    @if (!string.IsNullOrEmpty(hero?.ImageUrl))
+    {
+        <div class="hero-bg-image" style="background-image:url('@hero.ImageUrl')"></div>
+    }
+    else
+    {
+        <div class="hero-bg-default"></div>
+    }
+    <div class="container hero-content-wrap position-relative">
+        <div class="row align-items-center min-vh-85">
+            <div class="col-lg-7 animate-fade-up">
+                <div class="hero-badge mb-3">
+                    <i class="bi bi-shield-check me-2"></i>Trusted Tracking Experts
+                </div>
+                <h1 class="hero-headline">
+                    @(hero?.Headline ?? "Track Smarter")
+                </h1>
+                <p class="hero-sub">
+                    @(hero?.SubHeadline ?? "Real-time phone tracking solutions and premium second-hand iPhones, all in one place.")
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="@whatsAppUrl" target="_blank" class="btn btn-whatsapp btn-hero">
+                        <i class="bi bi-whatsapp me-2"></i>@(hero?.CtaText ?? "Chat on WhatsApp")
+                    </a>
+                    <a asp-controller="Store" asp-action="Index" class="btn btn-outline-hero">
+                        <i class="bi bi-phone me-2"></i>Browse Phones
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll-hint">
+        <span></span>
+    </div>
+</section>
+
+<!-- ── Trust Strip ───────────────────────────────────── -->
+<section class="trust-strip">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3 trust-item animate-fade-up" style="animation-delay:.1s">
+                <div class="trust-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div class="trust-label">Live Tracking</div>
+            </div>
+            <div class="col-6 col-md-3 trust-item animate-fade-up" style="animation-delay:.2s">
+                <div class="trust-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                <div class="trust-label">CONFIDENTIALITY</div>
+            </div>
+            <div class="col-6 col-md-3 trust-item animate-fade-up" style="animation-delay:.3s">
+                <div class="trust-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <div class="trust-label">Quick Services</div>
+            </div>
+            <div class="col-6 col-md-3 trust-item animate-fade-up" style="animation-delay:.4s">
+                <div class="trust-icon"><i class="bi bi-headset"></i></div>
+                <div class="trust-label">24/7 Support</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Tracking Services ─────────────────────────────── -->
+<section class="section-pad">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-tag">Our Services</span>
+            <h2 class="section-title">Phone Tracking That <span class="text-accent">Works</span></h2>
+            <p class="section-sub">Advanced tracking Methods to help you recover your device quickly and safely.</p>
+        </div>
+        <div class="row g-4 justify-content-center align-items-center text-center">
+            <div class="col-md-4 animate-fade-up" style="animation-delay:.1s">
+                <div class="service-card">
+                    <div class="service-icon"><i class="bi bi-phone-vibrate-fill"></i></div>
+                    <h4>Phone Tracking & Recovery</h4>
+                    <p>Track and recover your lost or stolen phone.</p>
+                    <ul class="service-features">
+                        <li><i class="bi bi-check2"></i> Real-time Device Location</li>
+                        <li><i class="bi bi-check2"></i> Device Retrieval</li>
+                        <li><i class="bi bi-check2"></i> Device Delivery Back To You</li>
+                        <li><i class="bi bi-check2"></i> Quick Response</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-4 animate-fade-up" style="animation-delay:.2s">
+                <div class="service-card service-card--featured">
+                    <div class="service-badge">Most Popular</div>
+                    <div class="service-icon"><i class="bi bi-phone-vibrate-fill"></i><i class="bi bi-arrow-clockwise"></i></div>
+                    <h4>Phone Tracking</h4>
+                    <p style="color: #fff;">Recieve real-time location updates on your lost or stolen phone.</p>
+                    <ul class="service-features" style="color: #fff;">                        
+                        <li style="color: #fff;"><i class="bi bi-check2"></i> Real-time Device location</li>
+                        <li style="color: #fff;"><i class="bi bi-check2"></i> Track Active Phone Number</li>
+                        <li style="color: #fff;"><i class="bi bi-check2"></i> Quick Response</li>
+                    </ul>
+                </div>
+            </div>
+            <!--
+            <div class="col-md-4 animate-fade-up" style="animation-delay:.3s">
+                <div class="service-card">
+                    <div class="service-icon"><i class="bi-phone-vibrate-fill"></i></div>
+                    <h4>Phone Tracking & Recovery</h4>
+                    <p>Track and recover your lost or stolen phone.</p>
+                    <ul class="service-features">
+                        <li><i class="bi bi-check2"></i> Real-time Device Location</li>
+                        <li><i class="bi bi-check2"></i> Device Retrieval</li>
+                        <li><i class="bi bi-check2"></i> Device Delivery Back To You</li>
+                        <li><i class="bi bi-check2"></i> Quick Response</li>
+                    </ul>
+                </div>
+            </div>
+            -->
+        </div>
+    </div>
+</section>
+
+<!-- ── Pricing ───────────────────────────────────────── -->
+<section class="section-pad bg-light-custom">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-tag">Transparent Pricing</span>
+            <h2 class="section-title">Reasonable, Affordable <span class="text-accent">Prices</span></h2>
+        </div>
+        <div class="row justify-content-center g-4">
+
+            <div class="col-md-5">
+                <div class="price-card price-card--annual text-center animate-fade-up" style="animation-delay:.15s">
+                    <div class="price-badge">Most Popular</div>
+                    <div class="price-label">Phone & Number Tracking</div>
+                    <div class="price-amount" id="annualPrice">
+                        @if (price != null)
+                        {
+                            <span>@price.Currency @price.AnnualPrice.ToString("N2")</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Loading...</span>
+                        }
+                    </div>
+                    <div class="price-period">Deposite: R250</div>
+                    <br>
+                    @if (!string.IsNullOrEmpty(price?.Note))
+                    {
+                        <p class="price-note mt-2">@price.Note</p>
+                    }
+                    <a href="@whatsAppUrl" target="_blank" class="btn btn-primary-custom w-100 mt-4">
+                        <i class="bi bi-lightning-charge-fill me-2"></i>Best Value
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="price-card text-center animate-fade-up">
+                    <div class="price-label">Phone Tracking & Recovery</div>
+                    <div class="price-amount" id="monthlyPrice">
+                        @if (price != null)
+                        {
+                            <span>@price.Currency @price.MonthlyPrice.ToString("N2")</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Loading...</span>
+                        }
+                    </div>
+                    <div class="price-period">Once off payment, no deposite</div>
+                    <p style="font-size: 0.40rem; color: #888;">Price may be subject to change depending on device location</p>
+                    @if (price?.Features?.Any() == true)
+                    {
+                        <ul class="price-features mt-3">
+                            @foreach (var f in price.Features)
+                            {
+                                <li><i class="bi bi-check-circle-fill text-accent me-2"></i>@f</li>
+                            }
+                        </ul>
+                    }
+                    <a href="@whatsAppUrl" target="_blank" class="btn btn-whatsapp w-100 mt-4">
+                        <i class="bi bi-whatsapp me-2"></i>Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── iPhone Promo ──────────────────────────────────── -->
+<section class="section-pad">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 animate-fade-up">
+                <span class="section-tag">iPhone Store</span>
+                <h2 class="section-title mt-2">Quality iPhones at the <span class="text-accent">Best Prices</span></h2>
+                <p class="text-muted mb-4">Every device is inspected, tested, and honestly graded. True battery health, condition and full specs upfront, no surprises.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Store" asp-action="Index" class="btn btn-primary-custom">
+                        <i class="bi bi-bag me-2"></i>Shop Now
+                    </a>
+                    <a href="@whatsAppUrl" target="_blank" class="btn btn-outline-custom">
+                        <i class="bi bi-whatsapp me-2"></i>Ask a Question
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 animate-fade-up" style="animation-delay:.2s">
+                <div class="iphone-promo-grid">
+                    <div class="iphone-stat"><span>100%</span><small>Quality Checked</small></div>
+                    <div class="iphone-stat"><span>0</span><small>Hidden Fees</small></div>
+                    <div class="iphone-stat"><span>Fast</span><small>WhatsApp Delivery</small></div>
+                    <div class="iphone-stat"><span>Honest</span><small>Battery Health Reported</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Coming Soon ───────────────────────────────────── -->
+<section class="section-pad bg-light-custom">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-tag" style="background:rgba(255,208,0,.15);color:#b8860b;">Coming Soon</span>
+            <h2 class="section-title">The Future of Tracking <span class="text-accent">Is Almost Here</span></h2>
+            <p class="section-sub">Stay tuned, something smart is on the way!</p>
+        </div>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 animate-fade-up">
+                <div class="coming-soon-card">
+                    <div class="cs-launch-badge">Launching Soon</div>
+                    <h3 class="mt-3 mb-2">Tracking Device Card</h3>
+                    <p class="text-muted">A credit-card sized GPS real-time tracker that fits behind your phone, in your wallet, bag, or phone case. Ultra-thin, lightweight, and built for all-day protection.</p>
+                    <ul class="service-features mt-3">
+                        <li><i class="bi bi-check2"></i> Real-time GPS tracking - track anytime, anywhere</li>
+                        <li><i class="bi bi-check2"></i> Long battery life - built for all-day protection</li>
+                        <li><i class="bi bi-check2"></i> Works on any SIM - low data usage</li>
+                        <li><i class="bi bi-check2"></i> Global coverage - works in 100+ countries</li>
+                        <li><i class="bi bi-check2"></i> Water resistant - ultra-thin &amp; lightweight</li>
+                        <li><i class="bi bi-check2"></i> Fits in wallet, bag, or phone case</li>
+                    </ul>
+                    <a href="https://wa.me/27765203283" target="_blank" class="btn btn-whatsapp mt-4">
+                        <i class="bi bi-whatsapp me-2"></i>Stay Updated
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 animate-fade-up" style="animation-delay:.2s">
+                <div class="cs-features-grid">
+                    <div class="cs-feat"><i class="bi bi-geo-alt-fill"></i><span>Real-Time Tracking</span></div>
+                    <div class="cs-feat"><i class="bi bi-battery-full"></i><span>Long Battery Life</span></div>
+                    <div class="cs-feat"><i class="bi bi-globe"></i><span>Global Coverage</span></div>
+                    <div class="cs-feat"><i class="bi bi-shield-check"></i><span>Secure &amp; Reliable</span></div>
+                    <div class="cs-feat"><i class="bi bi-phone"></i><span>Fits Any Phone Case</span></div>
+                    <div class="cs-feat"><i class="bi bi-droplet-fill"></i><span>Water Resistant</span></div>
+                </div>
+                <p class="text-center mt-4 fw-bold" style="letter-spacing:.08em;color:var(--primary)">SMART. SMALL. SECURE.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── WhatsApp CTA ──────────────────────────────────── -->
+<!-- 
+    <section class="cta-section">
+    <div class="container text-center">
+        <h2 class="cta-title animate-fade-up">Ready to Get Started?</h2>
+        <p class="cta-sub animate-fade-up" style="animation-delay:.1s">Chat with us on WhatsApp — we respond fast.</p>
+        <a href="@whatsAppUrl" target="_blank" class="btn btn-whatsapp btn-cta animate-fade-up" style="animation-delay:.2s">
+            <i class="bi bi-whatsapp me-2"></i>Chat on WhatsApp
+        </a>
+    </div>
+</section>
+
+-->

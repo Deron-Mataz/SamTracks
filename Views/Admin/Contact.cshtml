@@ -1,0 +1,48 @@
+@model SamTracks.Models.ContactDetails
+@{
+    ViewData["Title"] = "Contact Details";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-card">
+    <form method="post" asp-action="Contact">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Email Address</label>
+                <div class="input-icon-wrap">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input type="email" name="Email" value="@Model.Email" class="form-control ps-5" placeholder="info@samtracks.co.za" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">WhatsApp Number</label>
+                <div class="input-icon-wrap">
+                    <i class="bi bi-whatsapp input-icon"></i>
+                    <input type="text" name="WhatsApp" value="@Model.WhatsApp" class="form-control ps-5" placeholder="+27XXXXXXXXX" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone Number</label>
+                <div class="input-icon-wrap">
+                    <i class="bi bi-telephone input-icon"></i>
+                    <input type="text" name="Phone" value="@Model.Phone" class="form-control ps-5" placeholder="+27XXXXXXXXX" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Address (optional)</label>
+                <input type="text" name="Address" value="@Model.Address" class="form-control" placeholder="Street, City" />
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Operating Hours</label>
+                <textarea name="OperatingHours" class="form-control" rows="3" placeholder="Mon–Fri: 08:00–17:00&#10;Sat: 09:00–13:00&#10;Sun: Closed">@Model.OperatingHours</textarea>
+            </div>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-custom">
+                <i class="bi bi-save me-2"></i>Save Contact Details
+            </button>
+        </div>
+    </form>
+</div>

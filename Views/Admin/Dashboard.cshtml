@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-stat-card">
+            <div class="stat-icon bg-blue"><i class="bi bi-phone"></i></div>
+            <div class="stat-body">
+                <div class="stat-value">@ViewBag.ProductCount</div>
+                <div class="stat-desc">Products</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-stat-card">
+            <div class="stat-icon bg-yellow"><i class="bi bi-star"></i></div>
+            <div class="stat-body">
+                <div class="stat-value">@ViewBag.ReviewCount</div>
+                <div class="stat-desc">Total Reviews</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-stat-card">
+            <div class="stat-icon bg-orange"><i class="bi bi-clock-history"></i></div>
+            <div class="stat-body">
+                <div class="stat-value">@ViewBag.PendingReviews</div>
+                <div class="stat-desc">Pending Reviews</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="admin-stat-card">
+            <div class="stat-icon bg-green"><i class="bi bi-people"></i></div>
+            <div class="stat-body">
+                <div class="stat-value">@ViewBag.TeamCount</div>
+                <div class="stat-desc">Team Members</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="admin-card">
+            <h6 class="admin-card-title">Quick Actions</h6>
+            <div class="d-grid gap-2">
+                <a href="/Admin/Products/Create" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-plus-circle me-2"></i>Add New iPhone
+                </a>
+                <a href="/Admin/Reviews" class="btn btn-outline-warning btn-sm">
+                    <i class="bi bi-star me-2"></i>Manage Reviews (@ViewBag.PendingReviews pending)
+                </a>
+                <a href="/Admin/Team/Create" class="btn btn-outline-success btn-sm">
+                    <i class="bi bi-person-plus me-2"></i>Add Team Member
+                </a>
+                <a href="/Admin/TrackingPrice" class="btn btn-outline-info btn-sm">
+                    <i class="bi bi-currency-dollar me-2"></i>Update Tracking Price
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="admin-card">
+            <h6 class="admin-card-title">Site Content</h6>
+            <div class="d-grid gap-2">
+                <a href="/Admin/Hero" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-image me-2"></i>Edit Hero Section
+                </a>
+                <a href="/Admin/Contact" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-envelope me-2"></i>Edit Contact Details
+                </a>
+                <a href="/" target="_blank" class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-box-arrow-up-right me-2"></i>View Website
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

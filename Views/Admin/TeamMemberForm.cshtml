@@ -1,0 +1,53 @@
+@model SamTracks.Models.TeamMemberFormModel
+@{
+    var isEdit = !string.IsNullOrEmpty(Model.Id);
+    ViewData["Title"] = isEdit ? "Edit Team Member" : "Add Team Member";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-card">
+    <form method="post"
+          action="@(isEdit ? $"/Admin/Team/Edit/{Model.Id}" : "/Admin/Team/Create")"
+          enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="ExistingImageUrl" value="@Model.ExistingImageUrl" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Full Name *</label>
+                <input type="text" name="Name" value="@Model.Name" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Role / Title *</label>
+                <input type="text" name="Role" value="@Model.Role" class="form-control" placeholder="e.g. Co-Founder" required />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold">Sort Order</label>
+                <input type="number" name="SortOrder" value="@Model.SortOrder" class="form-control" min="0" />
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Bio</label>
+                <textarea name="Bio" class="form-control" rows="3" placeholder="Short bio…">@Model.Bio</textarea>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
+            {
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Current Photo</label><br />
+                    <img src="@Model.ExistingImageUrl" style="width:100px;height:100px;object-fit:cover;border-radius:50%" />
+                </div>
+            }
+            <div class="col-12">
+                <label class="form-label fw-semibold">@(isEdit ? "Replace Photo" : "Profile Photo")</label>
+                <input type="file" name="NewImage" class="form-control" accept="image/*" />
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-custom">
+                <i class="bi bi-save me-2"></i>@(isEdit ? "Save Changes" : "Add Member")
+            </button>
+            <a href="/Admin/Team" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
